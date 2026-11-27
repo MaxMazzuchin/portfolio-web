@@ -16,7 +16,7 @@ const FULL_WIDTH_VIDEOS = new Set(['curu']);
 
 // Piezas de los manuales armados en código (sus loaders están en `manuals`, views/project.js). Los slugs también están en
 // MANUALS (data/work.js): mantener los tres en sincronía.
-export const MANUAL_PIECES = { 'contigiani-brinon': 9, nyro: 8, 'blue-marketing': 7, outframe: 7, d2x: 6 };
+export const MANUAL_PIECES = { 'contigiani-brinon': 9, nyro: 8, 'blue-marketing': 7, outframe: 7, d2x: 6, deska: 9 };
 
 const pad = (n) => String(n).padStart(2, '0');
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

@@ -12,6 +12,7 @@ const manuals = {
     'contigiani-brinon': { load: () => import('../brand/contigiani.js') },
     nyro: { load: () => import('../brand/nyro.js') },
     'blue-marketing': { load: () => import('../brand/blue.js') },
+    deska: { load: () => import('../brand/deska.js') },
     outframe: { load: () => import('../brand/outframe.js') },
     d2x: { load: () => import('../brand/d2x.js') },
 };

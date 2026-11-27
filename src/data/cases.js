@@ -59,6 +59,14 @@ export const cases = {
         context: 'Identidad de marca para Blue Marketing, agencia de marketing digital. Armé el logo, la paleta, el manual, 15 stickers y los posts de resultados. El mar y los tiburones son el hilo de todo el sistema.',
         result: 'Una marca de tres colores y una sola tipografía, con stickers que le dan personalidad en las redes.',
     },
+    deska: {
+        client: 'Deska Cerveza Artesanal',
+        year: '2026',
+        role: 'Identidad de marca',
+        tools: ['Illustrator', 'Photoshop'],
+        context: 'Deska es una cerveza artesanal de Córdoba que arrancó con un logo y una etiqueta hechos con IA. Armé la identidad desde cero: el nombre sale de "descarado" y la marca se para en la tarde, las sierras y la juntada con amigos. Logo con la consigna "Destapá tu lado", las sierras en trazo grabado y un lettering gastado, más paleta, ilustraciones, latas y piezas para redes.',
+        result: 'Un sistema de un solo color que funciona en lata, calco, avatar y redes. Se entregó con manual de marca, logos en todas sus versiones, ilustraciones, patrón para las latas y plantillas de posteos e historias.',
+    },
     curu: {
         client: 'Curu',
         context: 'Portadas, Spotify Canvas, anuncio de lanzamiento y flyer animado para Curu, artista de música.',

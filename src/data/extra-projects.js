@@ -226,6 +226,19 @@ export const extras = [
             "h": 1350
         },
         "sections": []
+    },
+    {
+        // La galería de este proyecto es un manual armado en código (src/brand/deska.js): de las imágenes solo se usa la portada.
+        "slug": "deska",
+        "title": "DESKA",
+        "type": "Identidad de marca / Manual de marca",
+        "description": "Identidad visual para Deska, cerveza artesanal de Córdoba: logo, paleta, tipografía, ilustraciones, latas y piezas para redes.",
+        "cover": {
+            "src": "/images/projects/deska/cover.webp",
+            "w": 2400,
+            "h": 1350
+        },
+        "sections": []
     }
 ];
 

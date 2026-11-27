@@ -1,0 +1,136 @@
+/* Manual de marca de Deska, armado en código (ver deska.js). Las láminas escalan con su ancho: 1 "u" = 1px de una lámina de 1920px.
+   Portada, latas y mockups llevan su fondo; las láminas con .dk-flow usan el fondo y el color de texto del sitio (cambian con el tema). Logo, sello, ilustraciones y patrón son máscaras: el color sale de currentColor. */
+
+.dk-manual { display: grid; gap: 24px; min-width: 0; font-family: 'Poppins', sans-serif; }
+.dk-manual.dk-pending { opacity: 0; }
+
+/* Máscara: la forma del SVG pintada con el color del texto */
+.dk-m { display: block; width: 100%; height: 100%; background-color: currentColor;
+    -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.dk-patron { position: absolute; inset: 0; opacity: 0.1; background-color: var(--fg); pointer-events: none; z-index: 0;
+    -webkit-mask: var(--m) center / cover no-repeat; mask: var(--m) center / cover no-repeat; }
+
+/* ---------- Láminas ---------- */
+.dk-slide { --u: 0.0520833cqw; position: relative; container-type: inline-size; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg); color: var(--fg); }
+.dk-slide > * { position: absolute; }
+.dk-lin { left: calc(var(--u) * 50); top: calc(var(--u) * 52); font-size: max(10px, calc(var(--u) * 27)); font-weight: 500; letter-spacing: 0.02em; z-index: 2; }
+.dk-title { left: calc(var(--u) * 98); top: calc(var(--u) * 100); z-index: 2; font-family: 'Anton', 'Poppins', sans-serif; font-weight: 400; text-transform: uppercase; font-size: max(16px, calc(var(--u) * 96)); line-height: 0.95; }
+.dk-lead { left: calc(var(--u) * 98); top: calc(var(--u) * 330); width: calc(var(--u) * 440); font-size: max(12px, calc(var(--u) * 32)); font-weight: 300; line-height: 1.45; z-index: 2; }
+.dk-concept .dk-lead { width: calc(var(--u) * 1100); }
+
+.dk-slide.dk-flow { background: transparent; }
+
+/* 1 · Portada */
+.dk-cover-logo { left: calc(var(--u) * 600); top: calc(var(--u) * 200); width: calc(var(--u) * 720); aspect-ratio: 477.7 / 448.6; color: var(--fg); z-index: 1; }
+.dk-cover-lin { top: auto; bottom: calc(var(--u) * 52); }
+
+/* 2 · Concepto */
+.dk-cards { left: calc(var(--u) * 98); right: calc(var(--u) * 98); top: calc(var(--u) * 520); bottom: calc(var(--u) * 80); display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 24); }
+.dk-card { position: relative; margin: 0; padding: calc(var(--u) * 40); background: var(--bg); color: var(--fg); overflow: hidden; }
+.dk-card h4 { margin: 0 0 calc(var(--u) * 20); font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; font-size: max(14px, calc(var(--u) * 60)); line-height: 1; }
+.dk-card p { position: relative; max-width: 60%; margin: 0; font-size: max(11px, calc(var(--u) * 26)); font-weight: 300; line-height: 1.4; }
+.dk-card-ilu { position: absolute; right: calc(var(--u) * 30); bottom: calc(var(--u) * 30); width: 46%; height: 40%; }
+
+/* 3 · Logo y anatomía */
+.dk-anat-logo { left: calc(var(--u) * 640); top: calc(var(--u) * 230); width: calc(var(--u) * 640); aspect-ratio: 477.7 / 448.6; color: var(--fg); }
+.dk-tag { position: absolute; left: 100%; transform: translateY(-50%); display: flex; align-items: center; color: var(--fg); }
+.dk-tag-dot { flex: none; width: calc(var(--u) * 16); height: calc(var(--u) * 16); margin-left: calc(var(--u) * 36); border-radius: 50%; background: currentColor; }
+.dk-tag-line { flex: none; width: calc(var(--u) * 150); height: 2px; background: currentColor; transform-origin: 0 50%; }
+.dk-tag-txt { width: calc(var(--u) * 340); margin: 0 0 0 calc(var(--u) * 24); font-size: max(11px, calc(var(--u) * 26)); line-height: 1.35; }
+.dk-tag-txt small { display: block; font-size: max(10px, calc(var(--u) * 20)); letter-spacing: 0.1em; }
+.dk-tag-txt b { display: block; font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; font-size: max(14px, calc(var(--u) * 44)); line-height: 1; }
+.dk-tag-txt span { font-weight: 300; }
+
+/* 4 · Variantes */
+.dk-var-grid { left: calc(var(--u) * 98); right: calc(var(--u) * 98); top: calc(var(--u) * 330); bottom: calc(var(--u) * 90); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: calc(var(--u) * 24); }
+.dk-var { position: relative; margin: 0; box-shadow: inset 0 0 0 1px var(--line); background: var(--bg); color: var(--fg); display: flex; align-items: center; justify-content: center; }
+.dk-var .dk-m { width: 40%; height: auto; aspect-ratio: var(--ar); margin-top: 8%; }
+.dk-var figcaption { position: absolute; left: calc(var(--u) * 28); top: calc(var(--u) * 24); font-size: max(10px, calc(var(--u) * 22)); font-weight: 500; }
+
+/* 5 · Paleta: 45 / 25 / 20 / 10 */
+.dk-pal { left: 0; top: 0; right: 0; bottom: 0; display: flex; }
+.dk-band { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--u) * 260) calc(var(--u) * 28) calc(var(--u) * 60); background: var(--bg); color: var(--fg); overflow-wrap: anywhere; }
+.dk-band b { font-size: max(11px, calc(var(--u) * 28)); font-weight: 500; }
+.dk-hex { font-size: max(10px, calc(var(--u) * 26)); font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.dk-rgb { font-size: max(10px, calc(var(--u) * 22)); font-weight: 300; }
+.dk-band small { font-family: 'Anton', sans-serif; font-weight: 400; font-size: max(12px, calc(var(--u) * 60)); line-height: 1; }
+.dk-pal-title { color: #FAF9F5; }
+
+/* 6 · Tipografía y recursos */
+.dk-typ-l { left: calc(var(--u) * 98); top: calc(var(--u) * 330); width: calc(var(--u) * 640); }
+.dk-anton { margin: 0 0 calc(var(--u) * 20); font-family: 'Anton', sans-serif; font-size: max(40px, calc(var(--u) * 200)); line-height: 0.9; }
+.dk-note { margin: 0 0 calc(var(--u) * 36); font-size: max(10px, calc(var(--u) * 22)); font-weight: 300; }
+.dk-pop { margin: 0 0 calc(var(--u) * 18); font-size: max(11px, calc(var(--u) * 30)); font-weight: var(--w); line-height: 1.25; }
+.dk-ilus { left: calc(var(--u) * 880); right: calc(var(--u) * 98); top: calc(var(--u) * 230); bottom: calc(var(--u) * 90); display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 20); }
+.dk-ilu { display: flex; align-items: center; justify-content: center; padding: calc(var(--u) * 36); color: var(--fg); border: 1px solid var(--line); }
+.dk-ilu .dk-m { width: 100%; height: 100%; }
+
+/* 7 · Latas */
+.dk-cans { left: calc(var(--u) * 98); right: calc(var(--u) * 98); top: calc(var(--u) * 300); bottom: calc(var(--u) * 80); display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--u) * 60); }
+.dk-can { display: block; width: auto; height: calc(var(--u) * 680); }
+
+/* 8 · Mockups */
+.dk-mock-grid { left: 0; top: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 12); }
+.dk-photo { display: block; width: 100%; height: 100%; min-width: 0; object-fit: cover; }
+.dk-chip { z-index: 2; left: calc(var(--u) * 50); top: calc(var(--u) * 52); margin: 0; padding: calc(var(--u) * 14) calc(var(--u) * 24); background: var(--fg); color: var(--bg); font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: max(14px, calc(var(--u) * 48)); line-height: 1; }
+
+/* 9 · Redes: posteos e historias sobre el fondo de la página (no llevan lámina propia) */
+.dk-redes { aspect-ratio: auto; overflow: visible; background: transparent; color: var(--fg); }
+.dk-redes > * { position: relative; margin-inline: calc(var(--u) * 50); }
+.dk-sl-head { margin: 0 calc(var(--u) * 50) calc(var(--u) * 36); font-size: max(11px, calc(var(--u) * 29)); font-weight: 500; }
+.dk-posts { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--u) * 30); margin-bottom: calc(var(--u) * 60); }
+.dk-stories { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 30); }
+.dk-post, .dk-story { display: block; width: 100%; height: auto; }
+
+@media (max-width: 800px) {
+    .dk-cards { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .dk-var-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); }
+    .dk-posts { grid-template-columns: repeat(2, 1fr); }
+    .dk-stories { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) { .dk-manual * { transition: none; } }
+
+/* Móvil: las cinco láminas con texto y contenido se apilan en flujo normal (sin 16:9 ni posiciones absolutas). */
+@media (max-width: 800px) {
+    .dk-slide.dk-flow { aspect-ratio: auto; overflow: visible; display: flex; flex-direction: column; gap: 22px; padding: 56px 20px 48px; }
+    .dk-flow > * { position: relative !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; width: auto; margin: 0; }
+    .dk-flow .dk-lin { font-size: 11px; }
+    .dk-flow .dk-title { font-size: 26px; line-height: 1; }
+    .dk-flow .dk-lead { width: auto !important; font-size: 14px; }
+
+    .dk-concept .dk-cards { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 12px; }
+    .dk-card { min-height: 210px; padding: 16px; }
+    .dk-card h4 { font-size: 20px; margin-bottom: 10px; }
+    .dk-card p { font-size: 12px; max-width: 100%; }
+    .dk-card-ilu { width: 56%; height: 34%; right: 12px; bottom: 12px; }
+
+    .dk-anat .dk-anat-logo { width: 100% !important; aspect-ratio: auto !important; display: flex; flex-direction: column; gap: 14px; }
+    .dk-anat-logo .dk-m { position: relative; height: auto; aspect-ratio: 477.7 / 448.6; }
+    .dk-anat-logo .dk-tag { position: static; transform: none; width: 100%; }
+    .dk-anat-logo .dk-tag-line { display: none; }
+    .dk-anat-logo .dk-tag-dot { flex: none; width: 10px; height: 10px; margin: 6px 12px 0 0; }
+    .dk-anat-logo .dk-tag-txt { width: auto; margin: 0; font-size: 13px; }
+    .dk-anat-logo .dk-tag-txt b { font-size: 22px; }
+    .dk-anat-logo .dk-tag-txt small { font-size: 11px; }
+
+    .dk-var-grid { display: grid; grid-template-columns: 1fr; grid-template-rows: none; gap: 12px; }
+    .dk-var { flex-direction: column; gap: 10px; padding: 18px 16px; }
+    .dk-var .dk-m { width: 55%; height: auto; margin-top: 0; }
+    .dk-var figcaption { position: static; font-size: 12px; text-align: center; }
+
+    .dk-pal { height: 760px; flex-direction: column; }
+    .dk-band { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 10px 16px; }
+    .dk-band b { width: 100%; font-size: 15px; }
+    .dk-band .dk-hex { font-size: 18px; }
+    .dk-band .dk-rgb { font-size: 12px; }
+    .dk-band small { margin-left: auto; font-size: 22px; }
+    .dk-palsl .dk-pal-title { color: inherit; order: -1; }
+
+    .dk-typ-l { width: auto; }
+    .dk-anton { font-size: 64px; }
+    .dk-note { font-size: 12px; margin-bottom: 18px; }
+    .dk-pop { font-size: 14px; margin-bottom: 12px; }
+    .dk-ilus { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: none; gap: 8px; }
+    .dk-ilu { padding: 8px; aspect-ratio: 1; }
+}
